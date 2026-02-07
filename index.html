@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="propf.css">
+</head>
+<body>
+    <div class="row"></div>
+        <div class="col1">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">SignUp</a></li>
+            </ul>
+        </div>
+    <div class="col2">
+        <h1>REGISTRATION FORM </h1>
+    </div>
+    <div class="con">
+    <div class="row1">
+        <body>
+            <!-- <h1>REGISTRATION FORM</h1> -->
+            <form>
+                <div>
+                <label for="name" >NAME  : </label>
+                <input type="text" id="Name" class="tf" required placeholder="Enter Name">
+                <div class="error"></div>
+            </div>
+                <br>
+
+            <div>
+                    
+                <label for="ph">PH NUM : </label>
+                <input type="number" id="ph" class="tf" required placeholder="Enter Number">
+                <div class="error"></div>
+            </div>
+                <br>
+
+            <div>
+            
+                <label for="mail">EMAIL : </label>
+                <input type="email" id="email" class="tf" required placeholder="Enter Email">
+                <div class="error"></div>
+            </div>
+                <br>
+
+            <div>
+            
+                <label>GENDER : </label>
+                <input type="radio" id="gen1" name="gender" value="female"><label for="gen">Female</label>
+                <input type="radio" id="gen2" name="gender" value="male"><label for="gen">Male</label>
+                <input type="radio" id="gen3" namle="gender" value="Transgender"><label>Transgender</label>
+                <div class="error"></div>
+            </div>
+                <br>
+
+            <div>
+              
+                <label>DEPARTMENT : </label>
+                <input type="checkbox" name="college" value="GRT"><label>GRT</label>
+                <input type="checkbox" name="college" value="SS"><label>SS</label>
+                <input type="checkbox" name="college" value="SRM"><label>SRM</label>
+                <div class="error"></div>
+            </div>
+                <br>
+
+            <div>
+            
+                <label>COLLEGE : </label>
+                <select id="drops">
+                    <option>Select Here</option>
+                    <option>GRT</option>
+                    <option>IIT</option>
+                    <option>VIT</option>
+                </select>
+                <div class="error"></div>
+            </div>
+                <br>
+            <div>
+                <button type="button" onclick="submitdata()">submit</button>
+
+                <input type="reset" id="sss">
+            </div>
+                <br>
+        
+                <script>
+                    //    let res= document.getElementById("sush");
+                    //     console.log(res)
+                    //     console.log(res.value);
+                
+                    //     res.innerHTML="Hello Guys";
+                
+                    function submitdata(){
+                        let name1=document.getElementById("Name");
+                        console.log(name1);
+                        console.log(name1.value);
+                        let finalName1=name1.value;
+                        let result1=document.getElementById("Name");
+                       
+                
+                        let name2=document.getElementById("ph");
+                        console.log(name2);
+                        console.log(name2.value);
+                        let finalName2=name2.value;
+
+                        let result2=document.getElementById("ph");
+
+                        
+                        let name3=document.getElementById("email");
+                        console.log(name3);
+                        let finalName3=name3.value;
+
+                        let result3=document.getElementById("email");
+                      
+                        let genderval=document.getElementsByName("gender");
+                        let res1="";
+                        for(let val of genderval){
+                            if(val.checked){
+                                res1=val.value;
+                            }
+                        }
+                        console.log(res1);
+                        let finalName4=res1;
+                        
+                        
+                
+                        
+                       let checks=document.getElementsByName("college");
+                       console.log(checks);
+                
+                       let arr=[];
+                       for(let val of checks){
+                        if(val.checked){
+                            arr.push(val.value);
+                
+                        }
+                       }
+                       console.log(arr);
+                
+                       console.log(arr.join());
+                       let finalName5=arr;
+                
+                       let select=document.getElementById("drops");
+                       console.log(select);
+                       console.log(select.value);
+                       let finalName6=select.value;
+       
+                        console.log(finalName1);
+                        console.log(finalName2);
+                        console.log(finalName3);
+                        console.log(genderval);
+                        console.log(finalName5);
+                        console.log(finalName6);
+                        
+                if(finalName1===''){
+                setError( name1  ,"name is empty")
+                }
+                else{
+                    setSuccess(name1);
+                }
+                if(finalName2===''){
+                setError( name2  ,"number is empty")
+                }
+                else{
+                setSuccess(name2);
+                }
+                if(finalName3===''){
+                    setError( name3  ,"email is empty")
+                }
+                else{
+                    setSuccess(name3);
+                }
+                if(finalName4===''){
+                    setError( genderval[0] ,"gender is empty")
+                }
+                else{
+                    setSuccess(genderval[0]);
+                }
+                if(finalName5.length===0){
+                    setError( checks[0]  ,"department is empty")
+                }
+                else{
+                    setSuccess(checks[0]);
+                }
+                if(finalName6==='select here'){
+                    setError(select,"college is empty")
+                }
+                else{
+                    setSuccess(select);
+                }
+
+
+            }
+                function setError(element,msg){
+                    let parents=element.parentElement;
+                    let resfinal=parents.querySelector(".error");
+                    resfinal.innerText=msg;
+                }
+
+                function setSuccess(element){
+                    let parents=element.parentElement;
+                    let resfinal=parents.querySelector(".error");
+        resfinal.innerText='';
+                        
+                    }
+                        
+                    </script>
+
+
+            </form>
+        </body>
+    </div>
+</div>
+</body>
+</html>
